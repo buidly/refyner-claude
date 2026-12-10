@@ -114,10 +114,12 @@ skill changes there, run:
 scripts/sync-skills.sh /path/to/marketing-agent
 ```
 
-It copies both skill folders (references included), reapplies the one Claude
-Code specific wording change (the `/mcp` sign-in step) and warns if that
-sentence changed upstream. Then bump the version in `.claude-plugin/plugin.json`
-and `.claude-plugin/marketplace.json` and open a PR. Check the result with
+It stages both skill folders (references included) in a temp folder, reapplies
+the one Claude Code specific wording change (the `/mcp` sign-in step), and only
+replaces the plugin's skills if every step succeeded. If that sentence changed
+upstream it stops with an error and changes nothing. It refuses to run if the
+source is this plugin. Then bump the version in `.claude-plugin/plugin.json`
+(the single source of the plugin version) and open a PR. Check the result with
 `claude plugin validate .`.
 
 ## License
