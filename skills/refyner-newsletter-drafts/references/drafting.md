@@ -9,7 +9,7 @@ In the rules below, "the user" means the person whose playbook you loaded; write
 ## Steps
 
 1. Use the weekday and shape from the playbook. Do not compute the weekday yourself.
-2. Call `search_vault({ tag: "newsletter", since: "<previous_draft_day_date from the playbook>", limit: 50 })`. If exactly 50 come back, the list may be cut off: also run the same search once per newsletter with `tag: "newsletter:<slug>"` and merge the results by id. If fewer than 5 entries come back in total, skip drafting and say so in the summary.
+2. Call `search_vault({ tag: "newsletter", since: "<previous_draft_day_date from the playbook>", limit: 50 })`. While the result has a `next_offset`, call the same search again with `offset: <next_offset>` and add those entries; stop when `next_offset` is absent. If fewer than 5 entries come back in total, skip drafting and say so in the summary.
 3. Draft memory: the playbook's `recent_drafts` holds the latest draft notes. From them take: theme, format, carousel, protagonist, opener, closing. Older notes may lack fields: treat a missing field as none or no. If the playbook says `already_drafted_today: true`, skip drafting (one draft per day).
 4. Cluster the stories into themes. Drop any theme used by the last 2 drafts (if that drops all of them, keep the strongest and take a clearly different angle). For each remaining theme run `search_vault({ query: "<2-4 keywords, including one proper noun>", limit: 20 })` and count only hits NOT tagged `newsletter` or `newsletter-draft`: these are the user's own notes, saved articles, past posts and project notes. Pick ONE theme, ranked by:
    a. strongest overlap with those non-newsletter entries

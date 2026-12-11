@@ -12,7 +12,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd -P)"
 SRC_REPO="${1:-$ROOT/../marketing-agent}"
-SKILLS=(refyner-second-brain refyner-newsletter-drafts)
+SKILLS=(refyner-second-brain refyner-newsletter-drafts refyner-voice-profile)
 
 if [ ! -d "$SRC_REPO/skills" ]; then
   echo "error: $SRC_REPO/skills not found. Pass the marketing-agent checkout path." >&2
