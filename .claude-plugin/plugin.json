@@ -1,7 +1,7 @@
 {
   "name": "refyner",
-  "description": "Companion for your Refyner second brain: research grounded in your saved knowledge, propose then confirm capture, and newsletter to LinkedIn drafts in your voice. Requires a Refyner account (https://refyner.me).",
-  "version": "0.2.0",
+  "description": "Companion for your Refyner second brain: research grounded in your saved knowledge, propose then confirm capture, voice profile setup, and newsletter to LinkedIn drafts in your voice. Requires a Refyner account (https://refyner.me).",
+  "version": "0.3.0",
   "author": {
     "name": "Dragos Rebegea",
     "email": "dragos.rebegea@buidly.com"

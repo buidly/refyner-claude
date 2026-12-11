@@ -3,7 +3,7 @@
 Turn Claude into a companion for your **[Refyner](https://refyner.me) second
 brain**: research grounded in what you have already saved, capture new insights
 with your confirmation, and turn the newsletters you read into LinkedIn drafts
-in your own voice. This plugin bundles the Refyner MCP server and two skills
+in your own voice. This plugin bundles the Refyner MCP server and three skills
 that teach Claude the workflows.
 
 Requires a Refyner account: https://refyner.me
@@ -60,9 +60,18 @@ Setup (once):
    the refyner-newsletter-drafts skill." (Scheduled runs need the email and
    Refyner connectors available to the scheduler.)
 
+### `refyner-voice-profile`
+
+Activates when you want to set up or review your Refyner voice profile: take
+the 25-card Aura Voice assessment in chat, or let Claude draft your answers from
+the conversation and save them only after you confirm each one. Claude uses
+memory or past chats only if you explicitly say yes. It can also review what
+Refyner knows about you across six layers (identity, voice, beliefs,
+experience, brand strategy, boundaries) and suggest what to add.
+
 ## Bundled skills and skills served by the server
 
-The Refyner MCP server also serves these same two skills through the MCP
+The Refyner MCP server also serves these same three skills through the MCP
 Skills extension (`skill://refyner/...`). Claude Code v2.1.331 and later can
 load skills from MCP servers (public beta); older versions cannot, which is why
 this plugin bundles copies.
