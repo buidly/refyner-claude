@@ -115,13 +115,16 @@ Support: support@refyner.me.
 
 ## Maintainers: syncing skills
 
-The source of truth for both skills is `skills/` in the Refyner backend repo
+The source of truth for the skills is `skills/` in the Refyner backend repo
 (`buidly/marketing-agent`), which is also what the MCP server serves. After a
-skill changes there, run:
+skill changes there, run from that repo:
 
 ```
-scripts/sync-skills.sh /path/to/marketing-agent
+integrations/claude-plugin/sync-skills.sh /path/to/refyner-claude
 ```
+
+The script lives in the backend repo because the Claude plugin directory does
+not accept scripts in plugins from unverified organizations.
 
 It stages both skill folders (references included) in a temp folder, reapplies
 the one Claude Code specific wording change (the `/mcp` sign-in step), and only
